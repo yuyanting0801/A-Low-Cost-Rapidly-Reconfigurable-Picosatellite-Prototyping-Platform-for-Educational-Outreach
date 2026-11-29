@@ -11,7 +11,7 @@ element, and each element carries knowledge a satellite engineer is expected to 
 arbitration, real-time scheduling under memory limits, application framing across an
 unreliable link, and the operator's view of the same data.
 
-![The two nodes and the ground interface: acquisition kit, storage-relay kit, Wi-Fi link, web console](images/overview.png)
+<img src="images/overview.png" alt="The two nodes and the ground interface: acquisition kit, storage-relay kit, Wi-Fi link, web console" width="100%">
 
 ## 1. Flight elements and their ground stand-ins
 
@@ -24,8 +24,7 @@ unreliable link, and the operator's view of the same data.
 | Ground station and mission control system | Python backend: connection registry, fan-out, SQLite history |
 | Operator console | Browser HMI: tiles, trends, 3D attitude vector, imagery |
 
-![Acquisition node: stacked xChips, OV2640 on the camera connector, microSD socket, ESP32-WROOM-32
-module](images/node-acquisition.jpg)
+<img src="images/node-acquisition.jpg" alt="Acquisition node: stacked xChips, OV2640 on the camera connector, microSD socket, ESP32-WROOM-32 module" width="380">
 
 The chain is complete end to end; the environment is not. There is no orbital dynamics, no
 radiation or thermal-vacuum qualification, and the link is 2.4 GHz Wi-Fi rather than an
@@ -33,8 +32,7 @@ allocated RF band.
 
 ## 2. System overview
 
-![Three layers: acquisition and storage-relay nodes at the bottom, backend in the middle,
-frontend at the top](images/architecture.png)
+<img src="images/architecture.png" alt="Three layers: acquisition and storage-relay nodes at the bottom, backend in the middle, frontend at the top" width="100%">
 
 Six hops, in order:
 
@@ -75,11 +73,9 @@ table, lists the ways it fails, and ends with self-check questions.
 
 ## 4. End-to-end lab: one capture command
 
-![WebSocket session: identification, heartbeat loop, telemetry and video upload, release
-command, image return](images/flow-websocket.png)
+<img src="images/flow-websocket.png" alt="WebSocket session: identification, heartbeat loop, telemetry and video upload, release command, image return" width="620">
 
-![Upload path: POST /upload with X-File-Name, X-Sensor-Data and Content-Length, SD write,
-200 OK](images/flow-upload-http.png)
+<img src="images/flow-upload-http.png" alt="Upload path: POST /upload with X-File-Name, X-Sensor-Data and Content-Length, SD write, 200 OK" width="480">
 
 Log a timestamp at each of these five points, then work out the stage shares yourself:
 
@@ -95,8 +91,7 @@ A failed capture can come from any of the five. A lab report names the stage, no
 
 ## 5. Operator console
 
-![The console at work: status LEDs, live tiles, three trends, 3D acceleration vector, latest
-photo and live video](images/hmi.png)
+<img src="images/hmi.png" alt="The console at work: status LEDs, live tiles, three trends, 3D acceleration vector, latest photo and live video" width="460">
 
 The console is the end of the chain and the start of the next command. Everything it shows
 arrives as WebSocket frames from the backend; everything the operator does leaves as one
