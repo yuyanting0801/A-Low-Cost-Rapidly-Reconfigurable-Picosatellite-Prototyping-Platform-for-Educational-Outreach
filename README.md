@@ -1,4 +1,4 @@
-# Ground Pico-Satellite Data-Handling Prototype
+Educational Instructions
 
 Two ESP32 nodes, a Python ground segment and a browser console that together reproduce the
 payload chain of a picosatellite. The acquisition node carries the sensor suite and the
@@ -91,7 +91,7 @@ A failed capture can come from any of the five. A lab report names the stage, no
 
 ## 5. Operator console
 
-<img src="images/hmi.png" alt="The console at work: status LEDs, live tiles, three trends, 3D acceleration vector, latest photo and live video" width="460">
+<img src="images/hmi.png" alt="The console at work: status LEDs, live tiles, three trends, 3D acceleration vector, latest photo and live video">
 
 The console is the end of the chain and the start of the next command. Everything it shows
 arrives as WebSocket frames from the backend; everything the operator does leaves as one
