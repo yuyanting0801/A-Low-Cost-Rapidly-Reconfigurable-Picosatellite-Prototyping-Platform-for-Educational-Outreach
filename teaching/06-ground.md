@@ -46,10 +46,10 @@ discrete operations.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/server/app.py` | Entry point, both servers | `main()`, `serve()`, `start_http_server()` |
-| `code/server/handlers.py` | WebSocket and HTTP handlers | `ws_handler()`, `handle_capture()`, `handle_sensor_latest()` |
-| `code/server/connection_manager.py` | Role registry, per-client queues, fan-out | `ConnectionManager`, `broadcast_to_frontends()` |
-| `code/server/database.py` | SQLite schema and the memory ring | `init_db()`, `store_sensor_data()`, `sensor_history` |
+| `server/app.py` | Entry point, both servers | `main()`, `serve()`, `start_http_server()` |
+| `server/handlers.py` | WebSocket and HTTP handlers | `ws_handler()`, `handle_capture()`, `handle_sensor_latest()` |
+| `server/connection_manager.py` | Role registry, per-client queues, fan-out | `ConnectionManager`, `broadcast_to_frontends()` |
+| `server/database.py` | SQLite schema and the memory ring | `init_db()`, `store_sensor_data()`, `sensor_history` |
 
 | Constant | Value | Where |
 |---|---|---|

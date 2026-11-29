@@ -42,10 +42,10 @@ orbit, is the discipline.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/receiver/sd_card.cpp` | SPI init, directory creation, listings | `initSDCard()`, `getPhotoListJson()` |
-| `code/receiver/tcp_server.cpp` | Accept upload, write image and JSON | `tcpServerTask()`, `parseHTTPRequest()` |
-| `code/receiver/http_server.cpp` | Serve stored files | `httpServerTask()` |
-| `code/receiver/websocket.cpp` | Forward the photo as `0x02` | `sendPhotoViaWS()` |
+| `receiver/sd_card.cpp` | SPI init, directory creation, listings | `initSDCard()`, `getPhotoListJson()` |
+| `receiver/tcp_server.cpp` | Accept upload, write image and JSON | `tcpServerTask()`, `parseHTTPRequest()` |
+| `receiver/http_server.cpp` | Serve stored files | `httpServerTask()` |
+| `receiver/websocket.cpp` | Forward the photo as `0x02` | `sendPhotoViaWS()` |
 
 | Constant | Value | Where |
 |---|---|---|

@@ -50,10 +50,10 @@ reallocated. The copy exists because the sending path outlives the driver buffer
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/sender/camera.cpp` | Init, frame grab task, photo capture task | `initCamera()`, `captureFrameTask()`, `captureTask()` |
-| `code/lib/camera_pins.h` | Pin map for the DVP and SCCB buses | `Y2_GPIO_NUM` … `SIOD_GPIO_NUM` |
-| `code/lib/board_config.h` | Camera default configuration | `CAMERA_GRAB_LATEST`, `FRAMESIZE_QVGA` |
-| `code/sender/globals.*` | Frame buffer struct and array | `FrameBuffer`, `frameBuffers[NUM_FRAME_BUFFERS]` |
+| `sender/camera.cpp` | Init, frame grab task, photo capture task | `initCamera()`, `captureFrameTask()`, `captureTask()` |
+| `lib/camera_pins.h` | Pin map for the DVP and SCCB buses | `Y2_GPIO_NUM` … `SIOD_GPIO_NUM` |
+| `lib/board_config.h` | Camera default configuration | `CAMERA_GRAB_LATEST`, `FRAMESIZE_QVGA` |
+| `sender/globals.*` | Frame buffer struct and array | `FrameBuffer`, `frameBuffers[NUM_FRAME_BUFFERS]` |
 
 | Constant | Value | Where |
 |---|---|---|

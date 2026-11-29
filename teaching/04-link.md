@@ -52,10 +52,10 @@ makes the protocol concrete.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/sender/websocket.cpp` | Client loop, commands, telemetry and video send | `wsClientTask()`, `sendFrameViaWS()`, `wsSendTask()` |
-| `code/sender/transmitter.cpp` | Photo upload over HTTP | `transmitTask()` |
-| `code/receiver/tcp_server.cpp` | Upload endpoint, raw HTTP parse | `parseHTTPRequest()`, `tcpServerTask()` |
-| `code/receiver/websocket.cpp` | Relay WebSocket client, photo forward | `wsClientTask()`, `sendPhotoViaWS()` |
+| `sender/websocket.cpp` | Client loop, commands, telemetry and video send | `wsClientTask()`, `sendFrameViaWS()`, `wsSendTask()` |
+| `sender/transmitter.cpp` | Photo upload over HTTP | `transmitTask()` |
+| `receiver/tcp_server.cpp` | Upload endpoint, raw HTTP parse | `parseHTTPRequest()`, `tcpServerTask()` |
+| `receiver/websocket.cpp` | Relay WebSocket client, photo forward | `wsClientTask()`, `sendPhotoViaWS()` |
 
 | Constant | Value | Where |
 |---|---|---|

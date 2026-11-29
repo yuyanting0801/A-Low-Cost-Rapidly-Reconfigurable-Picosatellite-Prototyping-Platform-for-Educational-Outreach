@@ -47,11 +47,11 @@ chain the operator should be able to draw from memory.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/web/index.html` | Page structure and panels | `sensor-panel`, `captureBtn`, `videoStream` |
-| `code/web/js/websocket.js` | Connection, routing, reconnect | `connectWebSocket()`, `triggerCapture()` |
-| `code/web/js/sensors.js` | Validation, panels, frames and photos | `isValidSensorData()`, `processVideoFrame()` |
-| `code/web/js/charts.js` | Sliding-window trends | `initCharts()`, `addDataPoint()` |
-| `code/web/js/three3d.js` | 3D acceleration vector | `initThree()`, `updateArrow()` |
+| `web/index.html` | Page structure and panels | `sensor-panel`, `captureBtn`, `videoStream` |
+| `web/js/websocket.js` | Connection, routing, reconnect | `connectWebSocket()`, `triggerCapture()` |
+| `web/js/sensors.js` | Validation, panels, frames and photos | `isValidSensorData()`, `processVideoFrame()` |
+| `web/js/charts.js` | Sliding-window trends | `initCharts()`, `addDataPoint()` |
+| `web/js/three3d.js` | 3D acceleration vector | `initThree()`, `updateArrow()` |
 
 | Constant | Value | Where |
 |---|---|---|

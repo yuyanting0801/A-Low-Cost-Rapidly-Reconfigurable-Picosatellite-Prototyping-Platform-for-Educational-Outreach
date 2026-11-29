@@ -56,10 +56,10 @@ timing is part of the interface.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/lib/IWA.cpp` | AHT21 temperature and humidity | `begin()`, `readSensor_AHTxx()`, the two scaling formulas |
-| `code/lib/ILB.cpp` | LTR-390UV illuminance and UV | `getData()`, `getLux()`, `getUVI()`, gain and resolution tables |
-| `code/lib/IIA.cpp` | KXTJ3-1057, with LIS2DH12 fallback | `whichIMU()`, `axisAccel()`, `enable14Bit()`, standby toggling |
-| `code/sender/sensors.cpp` | Initialisation, mutex-protected poll, 3 s task | `initSensors()`, `safeReadSensorData()`, `sensorTask()` |
+| `lib/IWA.cpp` | AHT21 temperature and humidity | `begin()`, `readSensor_AHTxx()`, the two scaling formulas |
+| `lib/ILB.cpp` | LTR-390UV illuminance and UV | `getData()`, `getLux()`, `getUVI()`, gain and resolution tables |
+| `lib/IIA.cpp` | KXTJ3-1057, with LIS2DH12 fallback | `whichIMU()`, `axisAccel()`, `enable14Bit()`, standby toggling |
+| `sender/sensors.cpp` | Initialisation, mutex-protected poll, 3 s task | `initSensors()`, `safeReadSensorData()`, `sensorTask()` |
 
 | Constant | Value | Where |
 |---|---|---|

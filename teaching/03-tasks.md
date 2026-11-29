@@ -50,11 +50,11 @@ what is rare.
 
 | File | Responsibility | Symbols to find |
 |---|---|---|
-| `code/sender/sender.ino` | Task creation, core pinning, object creation | `createFreeRTOSObjects()`, `createAndStartTasks()` |
-| `code/sender/globals.h` | Structures and shared handles | `SensorData`, `FrameBuffer`, queue and mutex handles |
-| `code/sender/sensors.cpp` | The periodic sensor task | `sensorTask()`, `safeReadSensorData()` |
-| `code/sender/camera.cpp` | The capture and frame tasks | `captureFrameTask()`, `captureTask()` |
-| `code/sender/websocket.cpp` | The client loop and send drain | `wsClientTask()`, `wsSendTask()` |
+| `sender/sender.ino` | Task creation, core pinning, object creation | `createFreeRTOSObjects()`, `createAndStartTasks()` |
+| `sender/globals.h` | Structures and shared handles | `SensorData`, `FrameBuffer`, queue and mutex handles |
+| `sender/sensors.cpp` | The periodic sensor task | `sensorTask()`, `safeReadSensorData()` |
+| `sender/camera.cpp` | The capture and frame tasks | `captureFrameTask()`, `captureTask()` |
+| `sender/websocket.cpp` | The client loop and send drain | `wsClientTask()`, `wsSendTask()` |
 
 | Task | Core | Priority | Role |
 |---|---|---|---|

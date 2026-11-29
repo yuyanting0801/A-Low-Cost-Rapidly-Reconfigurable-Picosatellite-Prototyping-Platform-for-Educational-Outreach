@@ -22,7 +22,7 @@ Each module is self-contained, but the order matters. Module 3 is the pivot: the
 produce data, the last four move and present it. If you cannot explain the scheduler in
 module 3, you will not be able to explain backpressure in module 4.
 
-The quick reference in [`../modules.md`](../modules.md) covers the same seven modules in one
+The quick reference in [`modules.md`](modules.md) covers the same seven modules in one
 screen each. Read that for orientation, and use this guide to go deep.
 
 ## How to use one module
@@ -39,20 +39,20 @@ screen each. Read that for orientation, and use this guide to go deep.
 Two assembled nodes on the same 2.4 GHz network, the backend running on a laptop, a serial
 terminal that timestamps lines, and the firmware toolchain: Arduino IDE with the ESP32 core,
 `ArduinoJson`, and `WebSockets` by Markus Sattler. Build instructions are in the
-[main README](../../README.md).
+[main README](../README.md).
 
 ## Vocabulary you will meet in every module
 
 | Flight term | Code term in this repository |
 |---|---|
-| Onboard computer (OBC) | Acquisition node, `code/sender/` |
-| Payload data handling / solid-state recorder | Storage-relay node, `code/receiver/` |
+| Onboard computer (OBC) | Acquisition node, `sender/` |
+| Payload data handling / solid-state recorder | Storage-relay node, `receiver/` |
 | Housekeeping telemetry | `sensorTask`, `{"type":"sensor"}` |
 | Payload downlink | `POST /upload`, then `0x02` frames |
 | TT&C uplink | `{"type":"capture"}`, `POST /capture` |
 | Store-and-forward | SD write followed by WebSocket forward |
-| Ground station / MCS | `code/server/`, ports 5000 and 5001 |
-| Operator console | `code/web/`, the browser page |
+| Ground station / MCS | `server/`, ports 5000 and 5001 |
+| Operator console | `web/`, the browser page |
 
 ## What this guide does not cover
 

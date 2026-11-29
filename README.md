@@ -11,7 +11,7 @@ element, and each element carries knowledge a satellite engineer is expected to 
 arbitration, real-time scheduling under memory limits, application framing across an
 unreliable link, and the operator's view of the same data.
 
-![The two nodes and the ground interface: acquisition kit, storage-relay kit, Wi-Fi link, web console](docs/images/overview.png)
+![The two nodes and the ground interface: acquisition kit, storage-relay kit, Wi-Fi link, web console](images/overview.png)
 
 ## 1. Flight elements and their ground stand-ins
 
@@ -25,7 +25,7 @@ unreliable link, and the operator's view of the same data.
 | Operator console | Browser HMI: tiles, trends, 3D attitude vector, imagery |
 
 ![Acquisition node: stacked xChips, OV2640 on the camera connector, microSD socket, ESP32-WROOM-32
-module](docs/images/node-acquisition.jpg)
+module](images/node-acquisition.jpg)
 
 The chain is complete end to end; the environment is not. There is no orbital dynamics, no
 radiation or thermal-vacuum qualification, and the link is 2.4 GHz Wi-Fi rather than an
@@ -34,7 +34,7 @@ allocated RF band.
 ## 2. System overview
 
 ![Three layers: acquisition and storage-relay nodes at the bottom, backend in the middle,
-frontend at the top](docs/images/architecture.png)
+frontend at the top](images/architecture.png)
 
 Six hops, in order:
 
@@ -58,28 +58,28 @@ clients, which keeps one registry of roles and one fan-out path.
 
 | Module | Flight subsystem | Embedded concepts | Outcome |
 |---|---|---|---|
-| `code/lib/*`, `code/sender/sensors.cpp` | Payload sensor bus | I2C addressing · register maps · range/rate trade-offs · bus mutex | Configure a sensor from its datasheet; defend its range and rate |
-| `code/sender/camera.cpp` | Imaging payload | DVP timing · JPEG · PSRAM frame buffers · fps vs bandwidth | Size a frame buffer; compute the link budget |
-| `code/sender/sender.ino`, `code/sender/globals.*` | OBC task architecture | Tasks · priorities · rate ordering · queues · mutexes · core affinity | Place a task; justify its core and priority |
-| `code/sender/websocket.cpp`, `code/sender/transmitter.cpp`, `code/receiver/tcp_server.cpp` | TT&C and payload downlink | Framing · type bytes · HTTP POST · backpressure · heartbeat · backoff | Explain WebSocket for telemetry, HTTP for a photo |
-| `code/receiver/sd_card.cpp`, `code/receiver/http_server.cpp` | Recorder, store-and-forward | SPI · file naming · paired records · capacity policy | Design a downlink schedule for one pass |
-| `code/server/*` | Ground station MCS | Role registration · fan-out · bounded queues · SQLite | Add a service without breaking fan-out |
-| `code/web/*` | Operator console | Validation · time alignment · sliding window · command uplink | Trace one click down to a sensor read |
+| `lib/*`, `sender/sensors.cpp` | Payload sensor bus | I2C addressing · register maps · range/rate trade-offs · bus mutex | Configure a sensor from its datasheet; defend its range and rate |
+| `sender/camera.cpp` | Imaging payload | DVP timing · JPEG · PSRAM frame buffers · fps vs bandwidth | Size a frame buffer; compute the link budget |
+| `sender/sender.ino`, `sender/globals.*` | OBC task architecture | Tasks · priorities · rate ordering · queues · mutexes · core affinity | Place a task; justify its core and priority |
+| `sender/websocket.cpp`, `sender/transmitter.cpp`, `receiver/tcp_server.cpp` | TT&C and payload downlink | Framing · type bytes · HTTP POST · backpressure · heartbeat · backoff | Explain WebSocket for telemetry, HTTP for a photo |
+| `receiver/sd_card.cpp`, `receiver/http_server.cpp` | Recorder, store-and-forward | SPI · file naming · paired records · capacity policy | Design a downlink schedule for one pass |
+| `server/*` | Ground station MCS | Role registration · fan-out · bounded queues · SQLite | Add a service without breaking fan-out |
+| `web/*` | Operator console | Validation · time alignment · sliding window · command uplink | Trace one click down to a sensor read |
 
-Each row is a section of **[docs/modules.md](docs/modules.md)**: flight analogue, code map,
+Each row is a section of **[teaching/modules.md](teaching/modules.md)**: flight analogue, code map,
 mechanism, task flow diagram, what to learn, and one change to try. Read them in table order.
 
-For the full treatment, **[docs/teaching/](docs/teaching/README.md)** is a self-paced study
+For the full treatment, **[teaching/](teaching/README.md)** is a self-paced study
 guide: each module explains the concept, maps it to the code, gives a bench lab with a record
 table, lists the ways it fails, and ends with self-check questions.
 
 ## 4. End-to-end lab: one capture command
 
 ![WebSocket session: identification, heartbeat loop, telemetry and video upload, release
-command, image return](docs/images/flow-websocket.png)
+command, image return](images/flow-websocket.png)
 
 ![Upload path: POST /upload with X-File-Name, X-Sensor-Data and Content-Length, SD write,
-200 OK](docs/images/flow-upload-http.png)
+200 OK](images/flow-upload-http.png)
 
 Log a timestamp at each of these five points, then work out the stage shares yourself:
 
@@ -96,7 +96,7 @@ A failed capture can come from any of the five. A lab report names the stage, no
 ## 5. Operator console
 
 ![The console at work: status LEDs, live tiles, three trends, 3D acceleration vector, latest
-photo and live video](docs/images/hmi.png)
+photo and live video](images/hmi.png)
 
 The console is the end of the chain and the start of the next command. Everything it shows
 arrives as WebSocket frames from the backend; everything the operator does leaves as one
@@ -136,19 +136,19 @@ Backend, Python 3.9+:
 
 ```bash
 pip install websockets aiohttp aiohttp-cors
-python code/server/app.py
+python server/app.py
 ```
 
 Open `http://<backend-host>:5000`.
 
 Firmware, Arduino IDE with the ESP32 core, `ArduinoJson` and Markus Sattler's `WebSockets`:
 
-1. Copy `code/sender/config.example.h` to `config.h` and `code/receiver/config.example.h` to
+1. Copy `sender/config.example.h` to `config.h` and `receiver/config.example.h` to
    `config.h`, then set Wi-Fi credentials, static IPs, gateway and subnet.
-2. Put the same addresses in `code/server/config.py` and `code/web/js/config.js`.
-3. Flash `code/sender/sender.ino` and `code/receiver/receiver.ino`.
+2. Put the same addresses in `server/config.py` and `web/js/config.js`.
+3. Flash `sender/sender.ino` and `receiver/receiver.ino`.
 
-Both sketches include `../lib/...`, so `code/lib` stays next to the two sketch folders.
+Both sketches include `../lib/...`, so `lib` stays next to the two sketch folders.
 
 | Port | Node | Service |
 |---|---|---|
@@ -161,17 +161,13 @@ Both sketches include `../lib/...`, so `code/lib` stays next to the two sketch f
 ## 8. Repository layout
 
 ```
-code/
-  lib/       shared drivers (IWA / ILB / IIA), camera pin map, sensor registers
-  sender/    acquisition node: camera, sensors, Wi-Fi, HTTP server, WebSocket, uploader
-  receiver/  relay node: SD card, upload server, file server, WebSocket client
-  server/    ground segment: config, database, connection manager, handlers, entry point
-  web/       console: index.html, stylesheet, ES modules (charts, 3D, sensors, WebSocket)
-docs/
-  modules.md seven walkthroughs, one per flight element
-  teaching/  self-paced study guide: concept, lab, failure modes, self-checks
-  images/    architecture and task-flow figures
-datasheet/   component datasheets
+lib/        shared drivers (IWA / ILB / IIA), camera pin map, sensor registers
+sender/     acquisition node: camera, sensors, Wi-Fi, HTTP server, WebSocket, uploader
+receiver/   relay node: SD card, upload server, file server, WebSocket client
+server/     ground segment: config, database, connection manager, handlers, entry point
+web/        console: index.html, stylesheet, ES modules (charts, 3D, sensors, WebSocket)
+images/     architecture and task-flow figures
+teaching/   self-paced study guide, plus the quick-reference walkthrough
 ```
 
 ## 9. Extension tasks
@@ -191,19 +187,19 @@ datasheet/   component datasheets
 
 ## 10. Datasheets and further reading
 
-| Document | File |
+| Component | Datasheet |
 |---|---|
-| AHT21 temperature and humidity | `datasheet/Data Sheet AHT21.pdf` |
-| KXTJ3-1057 accelerometer | `datasheet/Data Sheet KXTJ3-1057.pdf` |
-| LTR-390UV illuminance and UV | `datasheet/Data Sheet LTR-390UV.pdf` |
-| ESP32-WROOM-32 | `datasheet/esp32-wroom-32_datasheet_en.pdf` |
+| ESP32-WROOM-32 | [Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) |
+| AHT21 temperature and humidity | [Aosong (ASAIR)](https://www.aosong.com/) |
+| LTR-390UV illuminance and UV | [Lite-On](https://optoelectronics.liteon.com/) |
+| KXTJ3-1057 accelerometer | [Rohm / Kionix](https://www.rohm.com/products/sensors-mems/accelerometer-ics/kxtj3-1057-product) |
 
-Read the ESP32 I2C and SPI chapters first, then the sensor register maps used in `code/lib`,
+Read the ESP32 I2C and SPI chapters first, then the sensor register maps used in `lib`,
 then the paper for the architecture rationale.
 
 ## 11. Credits and licence
 
-Drivers in `code/lib` are adapted from third-party projects:
+Drivers in `lib` are adapted from third-party projects:
 
 | Files | Origin | Licence |
 |---|---|---|
